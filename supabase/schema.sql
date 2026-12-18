@@ -78,3 +78,48 @@ end $$;
 
 -- Create explicit RLS policies for public reads and authenticated admin writes.
 -- Keep app_sessions private; never expose session analytics to anonymous users.
+
+-- Public read access for football data.
+drop policy if exists "public read matches" on public.matches;
+create policy "public read matches" on public.matches for select using (true);
+drop policy if exists "public read match events" on public.match_events;
+create policy "public read match events" on public.match_events for select using (true);
+drop policy if exists "public read lineups" on public.match_lineups;
+create policy "public read lineups" on public.match_lineups for select using (true);
+drop policy if exists "public read match stats" on public.match_stats;
+create policy "public read match stats" on public.match_stats for select using (true);
+drop policy if exists "public read standings" on public.standings;
+create policy "public read standings" on public.standings for select using (true);
+
+-- Only authenticated users with app_metadata.role = admin may change football data.
+drop policy if exists "admins manage matches" on public.matches;
+create policy "admins manage matches" on public.matches for all to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+drop policy if exists "admins manage events" on public.match_events;
+create policy "admins manage events" on public.match_events for all to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+drop policy if exists "admins manage lineups" on public.match_lineups;
+create policy "admins manage lineups" on public.match_lineups for all to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+drop policy if exists "admins manage stats" on public.match_stats;
+create policy "admins manage stats" on public.match_stats for all to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+drop policy if exists "admins manage standings" on public.standings;
+create policy "admins manage standings" on public.standings for all to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+-- A signed-in user can manage only their own session row.
+drop policy if exists "users read own sessions" on public.app_sessions;
+create policy "users read own sessions" on public.app_sessions for select to authenticated
+  using (auth.uid() = user_id);
+drop policy if exists "users insert own sessions" on public.app_sessions;
+create policy "users insert own sessions" on public.app_sessions for insert to authenticated
+  with check (auth.uid() = user_id);
+drop policy if exists "users update own sessions" on public.app_sessions;
+create policy "users update own sessions" on public.app_sessions for update to authenticated
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
