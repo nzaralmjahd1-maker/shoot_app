@@ -98,7 +98,7 @@ class _StandingsPageState extends State<StandingsPage> {
                         SizedBox(
                           width: 34,
                           child: Text(
-                            '\u0024{team.position}',
+                            '${team.position}',
                             textAlign: TextAlign.center,
                             style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
@@ -112,13 +112,13 @@ class _StandingsPageState extends State<StandingsPage> {
                             style: const TextStyle(fontWeight: FontWeight.w600),
                           ),
                         ),
-                        Expanded(child: Text('\u0024{team.played}', textAlign: TextAlign.center)),
-                        Expanded(child: Text('\u0024{team.won}', textAlign: TextAlign.center)),
-                        Expanded(child: Text('\u0024{team.drawn}', textAlign: TextAlign.center)),
-                        Expanded(child: Text('\u0024{team.lost}', textAlign: TextAlign.center)),
+                        Expanded(child: Text('${team.played}', textAlign: TextAlign.center)),
+                        Expanded(child: Text('${team.won}', textAlign: TextAlign.center)),
+                        Expanded(child: Text('${team.drawn}', textAlign: TextAlign.center)),
+                        Expanded(child: Text('${team.lost}', textAlign: TextAlign.center)),
                         Expanded(
                           child: Text(
-                            '\u0024{team.points}',
+                            '${team.points}',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               color: Colors.greenAccent,
