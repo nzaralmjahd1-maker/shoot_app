@@ -34,9 +34,9 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://lzddovqyznsosvulokuo.supabase.co' }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_6X3rQ_uStM9xajytWK1ymQ_aQTGAg3I' }}
         run: |
-          flutter build apk --release
-          --dart-define=SUPABASE_URL="$SUPABASE_URL"
-          --dart-define=SUPABASE_ANON_KEY="$SUPABASE_PUBLISHABLE_KEY"
+          flutter build apk --release \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_PUBLISHABLE_KEY"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
